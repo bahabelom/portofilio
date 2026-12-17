@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# portofilio
 
-## Getting Started
+Personal portfolio of **Bahabelom Gebremedhn Hailu**, software engineer working on speech and language technology for Ethiopian languages.
 
-First, run the development server:
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · static export, deployed on Vercel at https://bahabelom.vercel.app.
+Design tokens and rules: [DESIGN.md](DESIGN.md).
+
+## Run locally
+
+Requires Node.js 20.9+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000 with hot reload
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Preview the production build as a static host serves it:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build      # writes the static site to out/
+npm start          # http://localhost:4173
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+All text lives in [`src/content/profile.ts`](src/content/profile.ts). The homepage and the printable resume (`/resume`) both read from it.
 
-To learn more about Next.js, take a look at the following resources:
+| Task | Command |
+| --- | --- |
+| Regenerate `public/resume.pdf` after content changes | `npm run build && npm run resume:pdf && npm run build` |
+| Replace the profile photo | Overwrite `assets/profile-source.jpeg`, then `npm run images` |
+| Regenerate favicons from the brand mark | `npm run icons` |
+| Regenerate the social share image | `npm run og` |
+| Lint + typecheck + build | `npm run check` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`resume:pdf` uses your local Chrome or Edge (set `CHROME_PATH` if it isn't found).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (Vercel)
 
-## Deploy on Vercel
+Vercel builds and publishes every push to `main`; other branches get preview deployments. `vercel.json` pins the framework to Next.js.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Canonical URLs, the sitemap and social tags use `https://bahabelom.vercel.app`. To use a custom domain, set `NEXT_PUBLIC_SITE_URL` in the Vercel project's environment variables.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure
+
+```
+src/
+  app/          layout, page, resume page, metadata routes (sitemap, robots, manifest), icons
+  components/   design-system components (Button, Card, Tag, Section, Navbar, ...)
+  sections/     homepage sections (Hero, About, Experience, Work, Research, Skills, Contact)
+  content/      profile.ts: all copy
+  lib/          site config, token hex mirror
+scripts/        image, icon, OG image and resume PDF generators; local static server
+assets/         source images (not served)
+```
