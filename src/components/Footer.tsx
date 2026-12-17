@@ -1,6 +1,6 @@
 import { person } from "@/content/profile";
 import { Container } from "./Section";
-import { ArrowUp, GitHub, LinkedIn } from "./Icons";
+import { ArrowUp, GitHub, LinkedIn, Mail, Phone } from "./Icons";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -11,6 +11,20 @@ export function Footer() {
           © {year} {person.name}. Built with Next.js and Tailwind CSS.
         </p>
         <div className="flex items-center gap-1">
+          <a
+            href={`mailto:${person.email}`}
+            className="inline-flex size-9 items-center justify-center rounded-full hover:bg-subtle hover:text-ink"
+            aria-label={`Email ${person.email}`}
+          >
+            <Mail />
+          </a>
+          <a
+            href={person.phoneHref}
+            className="inline-flex size-9 items-center justify-center rounded-full hover:bg-subtle hover:text-ink"
+            aria-label={`Call ${person.phone}`}
+          >
+            <Phone />
+          </a>
           <a
             href={person.links.github}
             className="inline-flex size-9 items-center justify-center rounded-full hover:bg-subtle hover:text-ink"

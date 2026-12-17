@@ -13,7 +13,7 @@ export const person = {
   location: "Addis Ababa, Ethiopia",
   workMode: "Remote",
   email: "bahabelomgebremedhn2@gmail.com",
-  phone: "+251 943 63 3664",
+  phone: "+251 94 363 3664",
   phoneHref: "tel:+251943633664",
   links: {
     portfolio: "https://bahabelom.vercel.app",

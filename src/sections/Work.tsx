@@ -13,8 +13,8 @@ export function Work() {
         intro="Four projects across AI, enterprise SaaS and public services. Each card covers the problem, my role and the result."
       />
       <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {projects.map((project, i) => (
+          <ProjectCard key={project.slug} project={project} featured={i === 0} />
         ))}
       </div>
     </Section>

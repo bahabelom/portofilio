@@ -4,17 +4,29 @@ import { ArrowUpRight } from "./Icons";
 import { ProjectVisual } from "./ProjectVisual";
 import { TagList } from "./Tag";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   return (
-    <Card as="article" interactive className="flex flex-col overflow-hidden" data-reveal aria-labelledby={`${project.slug}-title`}>
-      <div className="border-b border-border">
+    <Card
+      as="article"
+      interactive
+      className={`flex flex-col overflow-hidden ${featured ? "md:col-span-2 lg:grid lg:grid-cols-[5fr_6fr]" : ""}`}
+      data-reveal
+      aria-labelledby={`${project.slug}-title`}
+    >
+      <div className={`border-b border-border ${featured ? "lg:flex lg:items-center lg:border-r lg:border-b-0 lg:bg-subtle" : ""}`}>
         <ProjectVisual kind={project.visual} />
       </div>
-      <div className="flex flex-1 flex-col p-6 md:p-8">
+      <div className={`flex flex-1 flex-col p-6 md:p-8 ${featured ? "lg:p-10" : ""}`}>
+        {featured ? (
+          <p className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-subtle px-3 py-1 text-step--1 text-ink">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-warm" />
+            Current focus
+          </p>
+        ) : null}
         <p className="font-mono text-step--1 text-slate">
           {project.org} · {project.year}
         </p>
-        <h3 id={`${project.slug}-title`} className="mt-2 text-step-2 font-semibold text-ink">
+        <h3 id={`${project.slug}-title`} className={`mt-2 font-semibold text-ink ${featured ? "text-step-3" : "text-step-2"}`}>
           {project.title}
         </h3>
 
